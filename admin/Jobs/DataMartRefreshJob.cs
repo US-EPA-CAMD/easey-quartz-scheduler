@@ -198,7 +198,7 @@ namespace Epa.Camd.Quartz.Scheduler.Jobs
 
             // Create parameters for the stored procedure
             var isFullRefreshInParameter = dbContext.CreateParameter("fullrefresh_in", null, NpgsqlDbType.Boolean, System.Data.ParameterDirection.Input);
-            var lookbackDateInParameter = dbContext.CreateParameter("increamentalrefreshdate_in", null, NpgsqlDbType.Date, System.Data.ParameterDirection.Input);
+            var lookbackDateInParameter = dbContext.CreateParameter("incrementalrefreshdate_in", null, NpgsqlDbType.Date, System.Data.ParameterDirection.Input);
             var errorJsonOutParameter = dbContext.CreateParameter("errorjson_out", null, NpgsqlDbType.Json, System.Data.ParameterDirection.Output);
             var resultOutParameter = dbContext.CreateParameter("result_out", null, NpgsqlDbType.Boolean, System.Data.ParameterDirection.Output);
 
