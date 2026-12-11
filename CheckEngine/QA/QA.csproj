@@ -16,6 +16,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\CheckEngine\CheckEngine.csproj" />
     <ProjectReference Include="..\CheckParameters\CheckParameters.csproj" />
     <ProjectReference Include="..\TypeUtilities\TypeUtilities.csproj" />
