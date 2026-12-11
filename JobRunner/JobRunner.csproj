@@ -10,7 +10,7 @@
   <ItemGroup>
     <PackageReference Include="DotNetEnv" Version="2.3.0" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.4" />
-    <PackageReference Include="Quartz" Version="3.22.9" />
+    <PackageReference Include="Quartz" Version="3.22.14" />
   </ItemGroup>
 
   <ItemGroup>
