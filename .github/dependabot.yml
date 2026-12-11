@@ -13,6 +13,7 @@ updates:
       - "/Logger"
       - "/Quartz/Quartz.Plugins.RecentHistory"
       - "/Quartz/SilkierQuartz"
+      - "/JobRunner"
     schedule:
       interval: "daily" 
     open-pull-requests-limit: 25
