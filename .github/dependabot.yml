@@ -21,6 +21,9 @@ updates:
       quartz:
         patterns:
           - "Quartz*"
+      system-text-json:
+        patterns:
+          - "System.Text.Json"
     ignore:
       - dependency-name: "Microsoft.Extensions.FileProviders.Embedded"
         versions: [">=9.0.0"]
