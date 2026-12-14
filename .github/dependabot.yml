@@ -21,6 +21,9 @@ updates:
       quartz:
         patterns:
           - "Quartz*"
+      swashbuckle-aspNetCore-swaggerUI:
+        patterns:
+          - "Swashbuckle.AspNetCore.SwaggerUI"
       system-text-json:
         patterns:
           - "System.Text.Json"
