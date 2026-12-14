@@ -13,6 +13,7 @@ updates:
       - "/Logger"
       - "/Quartz/Quartz.Plugins.RecentHistory"
       - "/Quartz/SilkierQuartz"
+      - "/JobRunner"
     schedule:
       interval: "daily" 
     open-pull-requests-limit: 25
@@ -20,6 +21,12 @@ updates:
       quartz:
         patterns:
           - "Quartz*"
+      swashbuckle-aspNetCore-swaggerUI:
+        patterns:
+          - "Swashbuckle.AspNetCore.SwaggerUI"
+      system-text-json:
+        patterns:
+          - "System.Text.Json"
     ignore:
       - dependency-name: "Microsoft.Extensions.FileProviders.Embedded"
         versions: [">=9.0.0"]
