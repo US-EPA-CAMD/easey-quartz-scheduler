@@ -49,5 +49,7 @@ updates:
       - dependency-name: "Handlebars.Net"
         versions: [">=2.0.0"]        
       - dependency-name: "Quartz.Serialization.Json"
-        versions: [">=4.0.0"]
+        versions: [">=4.0.0"]       
+      - dependency-name: "System.Text.Json"
+        versions: [">=11.0.0"]
         
