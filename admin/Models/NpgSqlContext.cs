@@ -195,6 +195,48 @@ namespace Epa.Camd.Quartz.Scheduler.Models
             return command;
         }
 
+        /// <summary>
+        /// Creates and executes a stored procedure command, setting the passed command and connection timeouts if they are passed.
+        /// </summary>
+        /// <param name="name">The name of the stored procedure to execute.</param>
+        /// <param name="parameters">The list of NpgSql parameters for the stored procedure.</param>
+        /// <param name="connectionTimeout">When not null, the connection timeout to use.</param>
+        /// <param name="commandTimeout">When not null, the command timeout to use.</param>
+        /// <param name="statementTimeout">When not null, the command timeout to use.</param>
+        /// <returns>The created command object</returns>
+        public NpgsqlCommand ExecuteProcedure(string name, List<NpgsqlParameter> parameters, int? connectionTimeout = null, int? commandTimeout = null, int? statementTimeout = null)
+        {
+            var connectionString = this.Database.GetConnectionString();
+            {
+                var builder = new NpgsqlConnectionStringBuilder(connectionString);
+
+                if (commandTimeout.HasValue) builder.CommandTimeout = commandTimeout.Value;
+                if (connectionTimeout.HasValue) builder.Timeout = connectionTimeout.Value;
+
+                if (statementTimeout.HasValue)
+                {
+                    // Add the statement timeout to the Options parameter
+                    string options = builder.Options;
+                    if (!string.IsNullOrEmpty(options))
+                    {
+                        options += " ";
+                    }
+                    options += $"-c statement_timeout={statementTimeout.Value}";
+                    builder.Options = options;
+                }
+
+                connectionString = builder.ConnectionString;
+            }
+
+            using var connection = new NpgsqlConnection(connectionString);
+
+            var command = ExecuteProcedure(name, parameters, connection);
+
+            connection.Close();
+
+            return command;
+        }
+
         public NpgsqlCommand ExecuteProcedure(string name, List<NpgsqlParameter> parameters, NpgsqlConnection connection, NpgsqlTransaction transaction = null)
         {
             if (connection.State != ConnectionState.Open)

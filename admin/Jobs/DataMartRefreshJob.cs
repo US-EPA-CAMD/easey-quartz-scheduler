@@ -19,7 +19,7 @@ using System.Threading.Tasks;
 namespace Epa.Camd.Quartz.Scheduler.Jobs
 {
 
-    public class DataMartRefreshJob(NpgSqlContext dbContext, ILogger<DataMartRefreshJob> logger) : IJob, IJobMetadata<DataMartRefreshJob>
+    public class DataMartRefreshJob(NpgSqlContext dbContext, IConfiguration configuration, ILogger<DataMartRefreshJob> logger) : IJob, IJobMetadata<DataMartRefreshJob>
     {
         #region Public Static Variables
 
@@ -163,7 +163,13 @@ namespace Epa.Camd.Quartz.Scheduler.Jobs
 
             try
             {
-                var command = dbContext.ExecuteProcedure(storedProcedureFullName, new ());
+                var command = dbContext.ExecuteProcedure(
+                    storedProcedureFullName,
+                    new (),
+                    commandTimeout: configuration.GetValue<int?>("EASEY_DB_DATA_MART_REFRESH_COMMAND_TIMEOUT"),
+                    statementTimeout: configuration.GetValue<int?>("EASEY_DB_DATA_MART_REFRESH_STATEMENT_TIMEOUT")
+                );
+
                 logger.LogInformation("{StoredProcedure} completed.", storedProcedureFullName);
             }
             catch (Exception ex)
@@ -209,7 +215,9 @@ namespace Epa.Camd.Quartz.Scheduler.Jobs
             // Execute the stored procedure
             dbContext.ExecuteProcedure(
                 storedProcedureFullName,
-                new () { isFullRefreshInParameter, lookbackDateInParameter, errorJsonOutParameter, resultOutParameter }
+                new () { isFullRefreshInParameter, lookbackDateInParameter, errorJsonOutParameter, resultOutParameter },
+                commandTimeout: configuration.GetValue<int?>("EASEY_DB_DATA_MART_REFRESH_COMMAND_TIMEOUT"),
+                statementTimeout: configuration.GetValue<int?>("EASEY_DB_DATA_MART_REFRESH_STATEMENT_TIMEOUT")
             );
 
             // Get the output values
@@ -277,7 +285,9 @@ namespace Epa.Camd.Quartz.Scheduler.Jobs
             // Execute the stored procedure
             dbContext.ExecuteProcedure(
                 storedProcedureFullName,
-                new () { dmRefreshLogIdInParameter, isFullRefreshOutParameter, lookbackDateOutParameter, errorJsonOutParameter, resultOutParameter }
+                new () { dmRefreshLogIdInParameter, isFullRefreshOutParameter, lookbackDateOutParameter, errorJsonOutParameter, resultOutParameter },
+                commandTimeout: configuration.GetValue<int?>("EASEY_DB_DATA_MART_REFRESH_COMMAND_TIMEOUT"),
+                statementTimeout: configuration.GetValue<int?>("EASEY_DB_DATA_MART_REFRESH_STATEMENT_TIMEOUT")
             );
 
             // Get the output values
@@ -369,7 +379,9 @@ namespace Epa.Camd.Quartz.Scheduler.Jobs
             // Execute the stored procedure
             dbContext.ExecuteProcedure(
                 storedProcedureFullName,
-                new () { dmRefreshLogIdInParameter, errorJsonOutParameter, resultOutParameter }
+                new () { dmRefreshLogIdInParameter, errorJsonOutParameter, resultOutParameter },
+                commandTimeout: configuration.GetValue<int?>("EASEY_DB_DATA_MART_REFRESH_COMMAND_TIMEOUT"),
+                statementTimeout: configuration.GetValue<int?>("EASEY_DB_DATA_MART_REFRESH_STATEMENT_TIMEOUT")
             );
 
             // Get the output values
@@ -483,7 +495,9 @@ namespace Epa.Camd.Quartz.Scheduler.Jobs
             // Execute the stored procedure
             dbContext.ExecuteProcedure(
                 storedProcedureFullName,
-                new () { dmRefreshLogIdInParameter, errorJsonInParameter, errorJsonOutParameter, resultOutParameter }
+                new () { dmRefreshLogIdInParameter, errorJsonInParameter, errorJsonOutParameter, resultOutParameter },
+                commandTimeout: configuration.GetValue<int?>("EASEY_DB_DATA_MART_REFRESH_COMMAND_TIMEOUT"),
+                statementTimeout: configuration.GetValue<int?>("EASEY_DB_DATA_MART_REFRESH_STATEMENT_TIMEOUT")
             );
 
             // Get the output values
@@ -541,7 +555,9 @@ namespace Epa.Camd.Quartz.Scheduler.Jobs
             // Execute the stored procedure
             dbContext.ExecuteProcedure(
                 storedProcedureFullName,
-                new () { dmRefreshLogIdOutParameter, errorJsonOutParameter, resultOutParameter }
+                new () { dmRefreshLogIdOutParameter, errorJsonOutParameter, resultOutParameter },
+                commandTimeout: configuration.GetValue<int?>("EASEY_DB_DATA_MART_REFRESH_COMMAND_TIMEOUT"),
+                statementTimeout: configuration.GetValue<int?>("EASEY_DB_DATA_MART_REFRESH_STATEMENT_TIMEOUT")
             );
 
             // Get the output values
@@ -601,7 +617,9 @@ namespace Epa.Camd.Quartz.Scheduler.Jobs
             // Execute the stored procedure
             dbContext.ExecuteProcedure(
                 storedProcedureFullName,
-                new () { errorJsonOutParameter, resultOutParameter }
+                new () { errorJsonOutParameter, resultOutParameter },
+                commandTimeout: configuration.GetValue<int?>("EASEY_DB_DATA_MART_REFRESH_COMMAND_TIMEOUT"),
+                statementTimeout: configuration.GetValue<int?>("EASEY_DB_DATA_MART_REFRESH_STATEMENT_TIMEOUT")
             );
 
             // Get the output values

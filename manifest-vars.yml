@@ -42,3 +42,5 @@ emailQueueDelay: 1
 evaluationJobQueueDelay: 1
 submissionJobQueueDelay: 1
 bulkImportJobQueueDelay: 1
+dataMartRefreshCommandTimeout: 1800
+dataMartRefreshStatementTimeout: 1800000
