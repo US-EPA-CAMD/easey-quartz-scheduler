@@ -44,6 +44,7 @@ class Program
 
                     DataMartRefreshJob job = new (
                         new NpgSqlContext(_configuration, dbLogger, dbOptions),
+                        _configuration,
                         jobLogger);
 
                     job.Execute(context: null!).GetAwaiter().GetResult();

@@ -47,6 +47,8 @@ applications:
       EASEY_DB_STATEMENT_TIMEOUT: ((statementTimeout))
       EASEY_DB_IDLE_TRANS_SESSION_TIMEOUT: ((idleInTransactionSessionTimeout))
       EASEY_DB_CONNECTION_LIFE_TIME: ((connectionLifeTime))
+      EASEY_DB_DATA_MART_REFRESH_COMMAND_TIMEOUT: ((dataMartRefreshCommandTimeout))
+      EASEY_DB_DATA_MART_REFRESH_STATEMENT_TIMEOUT: ((dataMartRefreshStatementTimeout))
       EASEY_LOG_LEVEL: ((logLevel))
     routes:
       - route: ((host))/((path))
