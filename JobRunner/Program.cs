@@ -29,6 +29,23 @@ class Program
 
     static void Main(string[] args)
     {
+        try
+        {
+            RunJob(args);
+        }
+        catch (Exception ex)
+        {
+            Log.Fatal(ex, "Job execution failed");
+            Environment.ExitCode = 1;
+        }
+        finally
+        {
+            Log.CloseAndFlush();
+        }
+    }
+
+    private static void RunJob(string[] args)
+    {
         string? jobName = ((args != null) && (args.Length >= 1)) ? args[0] : null;
 
         switch (jobName)
@@ -119,9 +136,8 @@ class Program
         }
         catch (Exception ex)
         {
-            //Keep this logging as Console logging. It is possible that Logger configuration was not successful.
-            Console.WriteLine("FATAL: Logging configuration failed: " + ex.Message);
-            Console.WriteLine(ex);
+            JsonConsole.WriteFatal("Logging configuration failed", ex);
+            Environment.Exit(1);
         }
     }
 

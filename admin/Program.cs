@@ -35,9 +35,12 @@
           }
           catch (Exception ex)
           {
-            Console.WriteLine("FATAL: Logging configuration failed: " + ex.Message);
-            Console.WriteLine(ex);
+            Epa.Camd.Logger.JsonConsole.WriteFatal("Application startup or execution failed", ex);
             return 1;
+          }
+          finally
+          {
+            Log.CloseAndFlush();
           }
         }
 

@@ -54,7 +54,23 @@ namespace CheckEngineRunner
         static void Main(string[] args)
         {
             ConfigureLogging();
+            try
+            {
+                RunChecks(args);
+            }
+            catch (Exception ex)
+            {
+                Log.Fatal(ex, "Check Engine execution failed");
+                Environment.ExitCode = 1;
+            }
+            finally
+            {
+                Log.CloseAndFlush();
+            }
+        }
 
+        private static void RunChecks(string[] args)
+        {
             // Build configuration from environment variables
             var configuration = new ConfigurationBuilder()
                 .AddEnvironmentVariables()
@@ -158,13 +174,7 @@ namespace CheckEngineRunner
                             //Create an ILoggerFactory
                             ILoggerFactory loggerFactory = LoggerFactory.Create(builder =>
                             {
-                                //Add console output
-                                builder.AddSimpleConsole(options =>
-                                {
-                                    options.IncludeScopes = true;
-                                    options.SingleLine = true;
-                                    options.TimestampFormat = "HH:mm:ss ";
-                                });
+                                builder.AddSerilog();
 
                                 //Add a custom log provider to write logs to text files
                                 builder.AddProvider(new CustomFileLoggerProvider(logFileWriter));
@@ -216,9 +226,8 @@ namespace CheckEngineRunner
             }
             catch (Exception ex)
             {
-                //Keep this logging as Console logging. It is possible that Logger configuration was not successful.
-                Console.WriteLine("FATAL: Logging configuration failed: " + ex.Message);
-                Console.WriteLine(ex);
+                JsonConsole.WriteFatal("Logging configuration failed", ex);
+                Environment.Exit(1);
             }
         }
     }
